@@ -45,6 +45,10 @@ Single static page on GitHub Pages at [madebydia.com/tdee](https://madebydia.com
 - Age input `min` is 18, matching the "estimates best for ages 18+" copy — keep copy and input constraint in sync.
 - When changing the calculation UI, make sure an invalid/empty target clears stale readouts (the readouts must never show numbers from a previous input).
 - No analytics/trackers by design. Single file: `index.html`.
+- No sitemap needed (single page).
+- Fonts are system stacks only (`--font-display/--font-deco/--font-ui/--font-mono` in index.html). Google Fonts was removed 2026-12-10 (PR #5) because the css2 URL returned 400; the change was verified pixel-identical via weasyprint comparison. Don't re-add a webfont CDN.
+
+## Notes
 
 ## Notes
 

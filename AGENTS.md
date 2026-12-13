@@ -31,4 +31,12 @@ fat-loss targets. One file (`index.html`), no build step, no dependencies.
   copy and constraint in sync.
 - Estimates only — keep the "not medical advice" note.
 - No analytics/trackers by design. No og:image yet (single file; add one only
-  if the owner asks).
+  if the owner asks). No sitemap needed (single page).
+- Fonts are system stacks only (`--font-display/--font-deco/--font-ui/--font-mono`).
+  Google Fonts was removed 2026-12-10 (PR #5): the css2 URL returned 400, and the
+  switch to system stacks was verified pixel-identical via weasyprint comparison.
+  Don't re-add a webfont CDN.
+- A scheduled weekly link check runs in `.github/workflows/weekly-check.yml`
+  (Thursdays 22:07 UTC) against `https://madebydia.com/tdee/`; it skips
+  preconnect/dns-prefetch hints and treats x.com 403/429 as warnings. Deploys
+  stay branch-based Pages from `main` — no build workflow on purpose.
