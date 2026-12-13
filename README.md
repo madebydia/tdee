@@ -38,13 +38,15 @@ Fat-loss rows are simple daily deficits:
 
 ## Deploy
 
-Single static page on GitHub Pages at [madebydia.com/tdee](https://madebydia.com/tdee/) — branch-based Pages from `main`, no workflow file. There is **no CNAME and must not be one**: the site previously lived at `tdee.thecarnivoremama.com`, a domain that no longer resolves; the CNAME was removed 2026-11-22 so Pages serves the repo path instead. Don't restore a CNAME or old-domain canonical/og URLs.
+Single static page on GitHub Pages at [madebydia.com/tdee](https://madebydia.com/tdee/) — branch-based Pages from `main`. A weekly scheduled link check runs from `.github/workflows/weekly-check.yml`; there is no build workflow. There is **no CNAME and must not be one**: the site previously lived at `tdee.thecarnivoremama.com`, a domain that no longer resolves; the CNAME was removed 2026-11-22 so Pages serves the repo path instead. Don't restore a CNAME or old-domain canonical/og URLs.
 
 ## Gotchas
 
 - Age input `min` is 18, matching the "estimates best for ages 18+" copy — keep copy and input constraint in sync.
 - When changing the calculation UI, make sure an invalid/empty target clears stale readouts (the readouts must never show numbers from a previous input).
 - No analytics/trackers by design. Single file: `index.html`.
+- No sitemap needed (single page).
+- Fonts are system stacks only (`--font-display/--font-deco/--font-ui/--font-mono` in index.html). Google Fonts was removed 2026-12-10 (PR #5) because the css2 URL returned 400; the change was verified pixel-identical via weasyprint comparison. Don't re-add a webfont CDN.
 
 ## Notes
 
